@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trend → Plan</title>
+<link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <div class="bg-icon i1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#25f4ee" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+  <div class="bg-icon i2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fe2c55" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9C.5 8 2 4 6 4c2 0 3.5 1.2 4 2.5C10.5 5.2 12 4 14 4c4 0 5.5 4 3.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+  <div class="bg-icon i3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#25f4ee"><path d="M8 5v14l11-7z"/></svg></div>
+  <div class="bg-icon i4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fe2c55" stroke-width="2"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg></div>
+  <div class="bg-icon i5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#25f4ee" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <svg class="note-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 18V5l12-2v13" stroke="#25f4ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1,-0.6)"/>
+          <path d="M9 18V5l12-2v13" stroke="#fe2c55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1,0.6)"/>
+          <path d="M9 18V5l12-2v13" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6" cy="18" r="3" fill="#ffffff"/>
+          <circle cx="18" cy="16" r="3" fill="#ffffff"/>
+        </svg>
+        <span class="glitch" data-text="Trend &rarr; Plan">Trend &rarr; Plan</span>
+      </div>
+      <p class="tagline">Paste a trending video link. Get an original monetization strategy — not a copy.</p>
+    </header>
+
+    <div class="notice">
+      <strong>How this works:</strong> we don't download or repost videos. We pull public info about the
+      trend (title, creator, platform) via each platform's official embed API, then generate a plan for
+      <em>your own</em> video inspired by it.
+    </div>
+
+    <form id="analyze-form" class="card">
+      <label for="video-url">Video link</label>
+      <input type="url" id="video-url" placeholder="https://www.youtube.com/watch?v=... or tiktok.com/@user/video/..." required />
+
+      <div class="row">
+        <div class="field">
+          <label for="niche">Niche / topic</label>
+          <select id="niche">
+            <option value="comedy">Comedy &amp; Entertainment</option>
+            <option value="education">Education &amp; How-To</option>
+            <option value="fitness">Fitness &amp; Health</option>
+            <option value="beauty">Beauty &amp; Fashion</option>
+            <option value="tech">Tech &amp; Gadgets</option>
+            <option value="gaming">Gaming</option>
+            <option value="food">Food &amp; Cooking</option>
+            <option value="finance">Finance &amp; Business</option>
+            <option value="travel">Travel</option>
+            <option value="pets">Pets &amp; Animals</option>
+            <option value="motivation">Motivation &amp; Lifestyle</option>
+            <option value="music">Music &amp; Dance</option>
+            <option value="parenting">Parenting &amp; Family</option>
+            <option value="diy">DIY &amp; Crafts</option>
+            <option value="general">Other / General</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="stage">Your current stage</label>
+          <select id="stage">
+            <option value="new">Just starting (0 followers)</option>
+            <option value="nano">Nano (1K–10K)</option>
+            <option value="micro">Micro (10K–100K)</option>
+            <option value="mid">Mid-tier (100K–1M)</option>
+            <option value="macro">Macro (1M+)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" id="analyze-btn">Analyze &amp; Generate Plan</button>
+    </form>
+
+    <div id="status" class="status" hidden></div>
+
+    <section id="result" class="result" hidden>
+      <div class="card meta-card" id="meta-card"></div>
+      <div class="card" id="plan-card"></div>
+    </section>
+
+    <footer>
+      Metadata is fetched live from each platform's public oEmbed endpoint. No video files are downloaded,
+      stored, or redistributed by this tool.
+    </footer>
+  </div>
+
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
